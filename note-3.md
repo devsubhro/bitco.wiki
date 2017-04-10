@@ -38,3 +38,8 @@ Regards,
 
 Mario
 ```
+
+```
+sng:
+the languages are independent from the fiats and cryptos that are shown
+```
