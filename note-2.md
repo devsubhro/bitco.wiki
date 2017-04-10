@@ -133,3 +133,6 @@ The another question is the idea of SQL optimization and have replication N+2 in
 
 I suppose point D. needs additional calculation, so I am adding Saps to this conversation, but many things are prepared in our system to be done soon.
 ```
+```
+And one more important thing – JPY/BTC market must be liquid (be based on our PLN market like EUR on www.bitmarket.net )
+```
