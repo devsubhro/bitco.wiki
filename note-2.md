@@ -136,3 +136,98 @@ I suppose point D. needs additional calculation, so I am adding Saps to this con
 ```
 And one more important thing – JPY/BTC market must be liquid (be based on our PLN market like EUR on www.bitmarket.net )
 ```
+```
+Mariusz
+
+1) I assume that there will be two version of the site - English and Japanese ?
+
+2) What will be the URL of the Japanese version ?
+
+3) What will be the URL of the English version ?
+```
+```
+Hi SNG,
+
+As I wrote - we have two possibilities to run it - and we are awaiting your decision what is better - and I suppose you have to discuss it with Marcin in details:
+
+A.    As https://jp.bitmarket.net – simply adding JPY markets and Japanese translations and integration to the Japaneses banks system at the deposits/withdrawals (DEPOSIT JPY and WITHDRAW JPY and WITHRAW JPY FAST)
+Or
+B.    https://www.coinobay.jp – by using the additional infrastructure which we prepare for Chinese rollout
+
+In the variant A. - www.bitmarket.net is in English, but https://jp.bitmarket.net will be in Japanese.
+In the variant B. - www.coinobay.jp will be only in Japanese.
+
+BUT, we are awaiting your recommendations about variant A or variant B.
+```
+```
+This is the correction to this specified process of exchange in the "cantor" mode:
+
+•    Purchase BTC
+•    1. Specify BTC purchase amount
+•    2. Check is it the sufficient amount of JPY on the balance, if not - make a deposit JPY and wait for accounting
+•    3. If the relevant amount on the user’s deposit – enter (or choose from the list) the BCT address where you want to withdraw it (or to the user’s balance)
+•    4. Propose the rate (similar like in crypto-/tradingdesk methods) and after acceptance - exchange it at the proposed rate
+•    5. Instant transfer of BTC to the address or to the user’s balance
+•     
+•    Sale BTC
+•    1. Specify BTC sale amount
+•    2. Check is it the sufficient amount of BTC on the balance, if not - make a deposit BTC and wait for 1 confirmation
+•    3. If the relevant amount on the user’s deposit - choose JPY withdrawal method (or to the user’s balance)
+•    4. Propose the rate (similar like in crypto-/tradingdesk methods) and after acceptance - exchange it at the proposed rate
+•    5. Instant transfer of JPY as chosen withdrawal method or to the user’s balance 
+```
+```
+Hi,
+
+If you ask me I would go with B to avoid all similarities with current
+production, I chose order&method above other options,
+but it's possible to just delegate a subdomain of "jp" too.
+
+It also depends on fututre plans and exectations.
+
+I will ask Mariusz some questions and then we will have good background.
+
+I will talk to SNG on Monday to discuss both options in details.
+```
+```
+Thanks Marcin,
+
+From the need of liquidity for JPY markets probably the fast track is jp. subdomain - it can be done similar like EUR market on Bitmarket, because no replication is still alive.
+
+We can discuss it today, no problem.
+  
+Mariusz
+```
+```
+Mariusz
+
+Apologies for raising the question, but could you kindly elaborate what is meant by 'liquidity' with respect to the Japanese market?
+
+Do you mean run Japanese operation in same database that is used for Polish operation so that you can have have access to the BTCs already there?
+
+Regards
+SNG
+```
+```
+It is similar like on the market EUR. It means there is the same base of
+orders from PLN, but after price transformation by forex.
+Such EUR market is a "ghost" market on the PLN market (so named in Michau's
+code). So the JPY market taker sometimes gets PLN maker's offer after forex
+transformation. And vice versa - sometimes PLN market taker sometimes gets
+EUR maker's offer after forex transformation.
+
+Adding JPY on Bitmarket.net must be done similar like EUR above.
+
+JPY markets on coinobay.com (coiobay.exchange) must also based on the
+database (and execution) on PLN from bitmarket.net (as above), although
+there will be on another (second) server. So the replication of the database
+is needed between two servers. Similar like for previously planned CNY
+markets.
+```
+```
+And this is a result of the EUR liquidity on bitmarket.net:
+- deep order book
+- possibility to get orders from PLN market on EUR market (the customer
+doesn't see it as PLN) - as in the attachment.
+EUR-liquidity.pdf
+```
