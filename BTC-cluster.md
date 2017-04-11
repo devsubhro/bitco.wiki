@@ -1,5 +1,5 @@
 The idea is to have one or more bitcoind to act as deposit servers.
-Each member is assigned a server.
+Each member is assigned a server during registration.
 
 In the existing code, this is daemon2 and BITCOIN
 
@@ -15,40 +15,40 @@ In the existing code, this is daemon2 and BITCOIN
 
 5) create clustered_daemons_data.ini containing the credentials. Here is an example for 5 nodes. Replace values used by me with server specific values.
 ```
-[bitcoin-cluster-0]
+[bitcoin-deposit-cluster-0]
 bitcoind-user = bitcointest1
 bitcoind-pass = bitcointest1
 bitcoind-host = "127.0.0.1"
 bitcoind-port = 10100
-bitcoind-wallet-pass = no
+bitcoind-wallet-pass = n
 
-[bitcoin-cluster-1]
+[bitcoin-deposit-cluster-1]
 bitcoind-user = bitcointest2
 bitcoind-pass = bitcointest2
 bitcoind-host = "127.0.0.1"
 bitcoind-port = 10200
-bitcoind-wallet-pass = no
+bitcoind-wallet-pass = n
 
-[bitcoin-cluster-2]
+[bitcoin-deposit-cluster-2]
 bitcoind-user = bitcointest3
 bitcoind-pass = bitcointest3
 bitcoind-host = "127.0.0.1"
 bitcoind-port = 10300
-bitcoind-wallet-pass = no
+bitcoind-wallet-pass = n
 
-[bitcoin-cluster-3]
+[bitcoin-deposit-cluster-3]
 bitcoind-user = bitcointest4
 bitcoind-pass = bitcointest4
 bitcoind-host = "127.0.0.1"
 bitcoind-port = 10400
-bitcoind-wallet-pass = no
+bitcoind-wallet-pass = n
 
-[bitcoin-cluster-4]
+[bitcoin-deposit-cluster-4]
 bitcoind-user = bitcointest5
 bitcoind-pass = bitcointest5
 bitcoind-host = "127.0.0.1"
 bitcoind-port = 10500
-bitcoind-wallet-pass = no
+bitcoind-wallet-pass = n
 ```
 6) run
 ```
@@ -66,12 +66,12 @@ bitcoind-wallet-pass = no
  */
 $CLUSTER_SETTINGS = array(
     "BTC"=>array(
-        "bitcoin-cluster" => array(
-            0 => ["bitcoind-user"=>"bitcointest1","bitcoind-pass"=>"bitcointest1","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10100","bitcoind-wallet-pass"=>""],
-            1 => ["bitcoind-user"=>"bitcointest2","bitcoind-pass"=>"bitcointest2","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10200","bitcoind-wallet-pass"=>""],
-            2 => ["bitcoind-user"=>"bitcointest3","bitcoind-pass"=>"bitcointest3","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10300","bitcoind-wallet-pass"=>""],
-            3 => ["bitcoind-user"=>"bitcointest4","bitcoind-pass"=>"bitcointest4","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10400","bitcoind-wallet-pass"=>""],
-            4 => ["bitcoind-user"=>"bitcointest5","bitcoind-pass"=>"bitcointest5","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10500","bitcoind-wallet-pass"=>""],
+        "deposit_daemons" => array(
+            0 => ["bitcoind-user"=>"bitcointest1","bitcoind-pass"=>"bitcointest1","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10100","bitcoind-wallet-pass"=>"n"],
+            1 => ["bitcoind-user"=>"bitcointest2","bitcoind-pass"=>"bitcointest2","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10200","bitcoind-wallet-pass"=>"n"],
+            2 => ["bitcoind-user"=>"bitcointest3","bitcoind-pass"=>"bitcointest3","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10300","bitcoind-wallet-pass"=>"n"],
+            3 => ["bitcoind-user"=>"bitcointest4","bitcoind-pass"=>"bitcointest4","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10400","bitcoind-wallet-pass"=>"n"],
+            4 => ["bitcoind-user"=>"bitcointest5","bitcoind-pass"=>"bitcointest5","bitcoind-host"=>"127.0.0.1","bitcoind-port"=>"10500","bitcoind-wallet-pass"=>"n"],
         ),
     ),
 );
@@ -87,6 +87,69 @@ copy this to /config
 
 9) If you want, you can move _setup/config/clustered_daemons_data.ini to a safe place till it is required again.
 
+#### deploy part 2
+
+1) SSH to server, cd to /include, open common.php
+
+2) look for
+```
+include ROOT . "/include/bitcoin.php";
+```
+after that add
+```
+/*****
+ * sng:17/mar/2017
+ * we now use clustering for bitcoin daemons and do not communicate directly
+ */
+include ROOT . "/class/BitcoindCluster.php";
+```
+save the file
+
+3) open crypto.php
+
+4) in the array
+```
+$CRYPTO = array(
+    "BTC" => array(
+	"deposits" => true,
+        ...
+        "swap_min" => xxx,
+```
+add the following
+```
+"deposit_daemon_cluster"=>new BitcoindCluster("BTC"),
+```
+so that the thing is like this
+```
+$CRYPTO = array(
+    "BTC" => array(
+	"deposits" => true,
+	"withdrawals" => true,
+        "allow_transfer" => true,
+	"invest" => false,
+	"swap" => true,
+	"swap_min" => xxx,
+        "deposit_daemon_cluster"=>new BitcoindCluster("BTC"),
+	"daemon" => new jsonRPCClient($SETTINGS["bitcoind1"]),
+...
+...
+```
+save the file
+
+5) grab the file _setup/test-btc-cluster.php from dev-pl and deploy to _setup
+
+6) cd to /_setup and run
+```
+/usr/bin/php -f test-btc-cluster.php
+```
+The output will be
+```
+what
+```
+
+Note: since we have not removed daemon2 and daemon in /include/crypto.php, the changes will not have any effect.
+
+
 XXXX
 So, we generate config/clustered_daemons_data.php via script (remove from git tracking)
 
@@ -95,5 +158,37 @@ https://github.com/uipldev/bitmarket.pl/commit/3ad5cbdfcbc2b34e6467ebc3f22e48220
 
 ticket 23962: support to generate config file for BTC clustering
 https://github.com/uipldev/bitmarket.pl/commit/9115ea5e682a11ab853a760bd02e43cce2b21b95
+ticket ticket 23962: tweak, corrected variable name 
+https://github.com/uipldev/bitmarket.pl/commit/4d6dcee6476fec2d3af4b30873f401af0f379af6
+ticket 23962: tweak, updated ctor code to reflect the new config format
+https://github.com/uipldev/bitmarket.pl/commit/6fcae5a72c91174d8554543a6a25391ca11743b6
 
+ticket 23962: support for testing BTC cluster 
+https://github.com/uipldev/bitmarket.pl/commit/974c4172b7fa1ab58b5743951b90c9078c966340
+ticket 23962: provided test method in the cluster object and updated the test code to use the test method
+https://github.com/uipldev/bitmarket.pl/commit/8a14e091a8dd22a8cfa3ac8651fe51321351846b
 
+ticket 23962: initial code for bitcoind cluster 
+https://github.com/uipldev/bitmarket.pl/commit/e580ba3e9b40b464880d913b26bde1ced954b5ed
+XXXX
+
+ticket 23962: support to get the deposit daemon assigned to a member
+https://github.com/uipldev/bitmarket.pl/commit/df07040c6b03ec967102bbe791323ae17d64ab68
+
+ticket 23962: support to get the deposit daemon assigned to a member
+https://github.com/uipldev/bitmarket.pl/commit/0e491e27a03d383fe5208105943835b3d639a6ec
+
+ticket 23962:we keep daemon2 for charity
+https://github.com/uipldev/bitmarket.pl/commit/d09daf4ab606efe44ec248065c230ab48447a34e
+
+ticket 23962: updated code to support cluster of deposit daemons
+https://github.com/uipldev/bitmarket.pl/commit/1a9fb1793df48988bf26b9ab2d4fcbf6ae48daaf
+
+ticket 23962: support to get total balance in the deposit cluster for default account
+https://github.com/uipldev/bitmarket.pl/commit/55831551a350530d2d134f39b5a1a29f4f11f113
+
+ticket 23962: updated code to use deposit cluster
+https://github.com/uipldev/bitmarket.pl/commit/1468f68c711b7c92495cd388fb1c0cd124da86ca
+
+ticket 23962: updated code to support deposit cluster
+https://github.com/uipldev/bitmarket.pl/commit/d7f071d729e9bfda9051d86d09b5c28199c52dc7
