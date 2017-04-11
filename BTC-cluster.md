@@ -3,6 +3,8 @@ Each member is assigned a server.
 
 In the existing code, this is daemon2 and BITCOIN
 
+#### deploy part 1
+
 1) First we setup two or more bitcoind servers. Each with their own RPC username, RPC user password, RPC listening port. We also ensure that RPC connection is received from the main php server and firewall rules are in place.
 
 2) Check if _setup/util_generate_settings_file.php is there or not else grab _setup/util_generate_settings_file.php from dev-pl
