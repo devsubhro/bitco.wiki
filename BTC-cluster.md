@@ -7,13 +7,15 @@ In the existing code, this is daemon2 and BITCOIN
 
 1) First we setup two or more bitcoind servers. Each with their own RPC username, RPC user password, RPC listening port. We also ensure that RPC connection is received from the main php server and firewall rules are in place.
 
-2) Check if _setup/util_generate_settings_file.php is there or not else grab _setup/util_generate_settings_file.php from dev-pl
+2) Encrypt the wallets with passphrases
 
-3) check if _setup/config/generate-clustered-daemons-data, _setup/config/clustered_daemons_data_skeleton.php are there or not. If not, grab those from dev-pl
+3) Check if _setup/util_generate_settings_file.php is there or not else grab _setup/util_generate_settings_file.php from dev-pl
 
-4) SSH to server, cd to /_setup/config
+4) check if _setup/config/generate-clustered-daemons-data, _setup/config/clustered_daemons_data_skeleton.php are there or not. If not, grab those from dev-pl
 
-5) create clustered_daemons_data.ini containing the credentials. Here is an example for 5 nodes. Replace values used by me with server specific values.
+5) SSH to server, cd to /_setup/config
+
+6) create clustered_daemons_data.ini containing the credentials. Here is an example for 5 nodes. Replace values used by me with server specific values.
 ```
 [bitcoin-deposit-cluster-0]
 bitcoind-user = bitcointest1
@@ -50,13 +52,13 @@ bitcoind-host = "127.0.0.1"
 bitcoind-port = 10500
 bitcoind-wallet-pass = n
 ```
-6) run
+7) run
 ```
 /usr/bin/php -f generate-clustered-daemons-data
 ```
-7) You should see output saying that file has been created. Update the original file.
+8) You should see output saying that file has been created. Update the original file.
 
-8) You will see a file clustered_daemons_data.php, the content will be something like
+9) You will see a file clustered_daemons_data.php, the content will be something like
 ```
 <?php
 
@@ -85,7 +87,7 @@ $CLUSTER_SETTINGS = array(
 ```
 copy this to /config
 
-9) If you want, you can move _setup/config/clustered_daemons_data.ini to a safe place till it is required again.
+10) If you want, you can move _setup/config/clustered_daemons_data.ini to a safe place till it is required again.
 
 #### deploy part 2
 
@@ -167,6 +169,8 @@ ticket 23962: support for testing BTC cluster
 https://github.com/uipldev/bitmarket.pl/commit/974c4172b7fa1ab58b5743951b90c9078c966340
 ticket 23962: provided test method in the cluster object and updated the test code to use the test method
 https://github.com/uipldev/bitmarket.pl/commit/8a14e091a8dd22a8cfa3ac8651fe51321351846b
+ticket 23962: updated code to test encrypted wallet
+https://github.com/uipldev/bitmarket.pl/commit/1ab3499731130ee570c14c33956448f76b1cf1f4
 
 ticket 23962: initial code for bitcoind cluster 
 https://github.com/uipldev/bitmarket.pl/commit/e580ba3e9b40b464880d913b26bde1ced954b5ed
@@ -174,7 +178,6 @@ XXXX
 
 ticket 23962: support to get the deposit daemon assigned to a member
 https://github.com/uipldev/bitmarket.pl/commit/df07040c6b03ec967102bbe791323ae17d64ab68
-
 ticket 23962: support to get the deposit daemon assigned to a member
 https://github.com/uipldev/bitmarket.pl/commit/0e491e27a03d383fe5208105943835b3d639a6ec
 
@@ -185,10 +188,10 @@ ticket 23962: updated code to support cluster of deposit daemons
 https://github.com/uipldev/bitmarket.pl/commit/1a9fb1793df48988bf26b9ab2d4fcbf6ae48daaf
 
 ticket 23962: support to get total balance in the deposit cluster for default account
-https://github.com/uipldev/bitmarket.pl/commit/55831551a350530d2d134f39b5a1a29f4f11f113
+https://github.com/uipldev/bitmarket.pl/commit/55831551a350530d2d134f39b5a1a29f4f11f113 [remove]
 
 ticket 23962: updated code to use deposit cluster
-https://github.com/uipldev/bitmarket.pl/commit/1468f68c711b7c92495cd388fb1c0cd124da86ca
+https://github.com/uipldev/bitmarket.pl/commit/1468f68c711b7c92495cd388fb1c0cd124da86ca [remove]
 
 ticket 23962: updated code to support deposit cluster
 https://github.com/uipldev/bitmarket.pl/commit/d7f071d729e9bfda9051d86d09b5c28199c52dc7
