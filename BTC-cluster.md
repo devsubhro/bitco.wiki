@@ -1,5 +1,25 @@
 The idea is to have one or more bitcoind to act as deposit servers.
-Each member is assigned a server during registration.
+Each member is assigned a server during registration and that server is used for that member unless another server is assigned.
+
+This means, server is not assigned on the fly. Consider two servers and 3 members:
+
+* t1 - m1 is assigned s1
+* t2 - m1 is assigned s2
+* t3 - m2 is assigned s2
+* t4 - m3 is assigned s2
+* t5 - m3 is assigned s1
+* t6 - m2 is assigned s1
+
+So both s1 and s2 ends up having the named accounts deposit_s1, deposit_s2, deposit_s3 which is the situation we want to avoid. We want to reduce the accounts in a server and so distribute across multiple servers.
+
+We use round robin mode.
+
+* m1 gets s0
+* m2 gets s1
+* m3 gets s0
+* m4 gets s1
+
+etc
 
 In the existing code, this is daemon2 and BITCOIN
 
