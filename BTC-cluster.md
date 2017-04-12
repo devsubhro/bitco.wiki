@@ -146,11 +146,137 @@ save the file
 ```
 The output will be
 ```
-what
+-Trying unlocking cluster 0 with pass k3zpEMnTHuBfwdhtwN6f                                                                         
+wallet unlocked!                                                                                                                            
+Keypool refilled                                                                                                                            
+Wallet locked                                                                                                                               
+Array                                                                                                                                       
+(                                                                                                                                           
+    [version] => 140000                                                                                                                     
+    [protocolversion] => 70015                                                                                                              
+    [walletversion] => 130000                                                                                                               
+    [balance] => 0                                                                                                                          
+    [blocks] => 1117611                                                                                                                     
+    [timeoffset] => 0                                                                                                                       
+    [connections] => 8
+    [proxy] => 
+    [difficulty] => 858585.26862249
+    [testnet] => 1
+    [keypoololdest] => 1491907236
+    [keypoolsize] => 101
+    [unlocked_until] => 0
+    [paytxfee] => 0.002
+    [relayfee] => 1.0E-5
+    [errors] => Warning: unknown new rules activated (versionbit 28)
+)
+----------Done.
+
+----------Trying unlocking cluster 1 with pass k3zpEMnTHuBfwdhtwN6f
+wallet unlocked!
+Keypool refilled
+Wallet locked
+Array
+(
+    [version] => 140000
+    [protocolversion] => 70015
+    [walletversion] => 130000
+    [balance] => 0
+    [blocks] => 1117611
+    [timeoffset] => 0
+    [connections] => 8
+    [proxy] => 
+    [difficulty] => 858585.26862249
+    [testnet] => 1
+    [keypoololdest] => 1491907324
+    [keypoolsize] => 101
+    [unlocked_until] => 0
+    [paytxfee] => 0.002
+    [relayfee] => 1.0E-5
+    [errors] => Warning: unknown new rules activated (versionbit 28)
+)
+----------Done.
+
+----------Trying unlocking cluster 2 with pass k3zpEMnTHuBfwdhtwN6f
+wallet unlocked!
+Keypool refilled
+Wallet locked
+Array
+(
+    [version] => 140000
+    [protocolversion] => 70015
+    [walletversion] => 130000
+    [balance] => 0
+    [blocks] => 1117611
+    [timeoffset] => 0
+    [connections] => 8
+    [proxy] => 
+    [difficulty] => 858585.26862249
+    [testnet] => 1
+    [keypoololdest] => 1491907335
+    [keypoolsize] => 101
+    [unlocked_until] => 0
+    [paytxfee] => 0.002
+    [relayfee] => 1.0E-5
+    [errors] => Warning: unknown new rules activated (versionbit 28)
+)
+----------Done.
+
+----------Trying unlocking cluster 3 with pass k3zpEMnTHuBfwdhtwN6f
+wallet unlocked!
+Keypool refilled
+Wallet locked
+Array
+(
+    [version] => 140000
+    [protocolversion] => 70015
+    [walletversion] => 130000
+    [balance] => 0
+    [blocks] => 1117611
+    [timeoffset] => 0
+    [connections] => 8
+    [proxy] => 
+    [difficulty] => 858585.26862249
+    [testnet] => 1
+    [keypoololdest] => 1491907365
+    [keypoolsize] => 101
+    [unlocked_until] => 0
+    [paytxfee] => 0.002
+    [relayfee] => 1.0E-5
+    [errors] => Warning: unknown new rules activated (versionbit 28)
+)
+----------Done.
+
+----------Trying unlocking cluster 4 with pass k3zpEMnTHuBfwdhtwN6f
+wallet unlocked!
+Keypool refilled
+Wallet locked
+Array
+(
+    [version] => 140000
+    [protocolversion] => 70015
+    [walletversion] => 130000
+    [balance] => 0
+    [blocks] => 1117611
+    [timeoffset] => 0
+    [connections] => 8
+    [proxy] => 
+    [difficulty] => 858585.26862249
+    [testnet] => 1
+    [keypoololdest] => 1491907370
+    [keypoolsize] => 101
+    [unlocked_until] => 0
+    [paytxfee] => 0.002
+    [relayfee] => 1.0E-5
+    [errors] => Warning: unknown new rules activated (versionbit 28)
+)
+----------Done.
+
 ```
 
 Note: since we have not removed daemon2 and daemon in /include/crypto.php, the changes will not have any effect.
 
+#### deploy part 3
+1) ???
 
 XXXX
 So, we generate config/clustered_daemons_data.php via script (remove from git tracking)
