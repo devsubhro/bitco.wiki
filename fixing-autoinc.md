@@ -41,7 +41,111 @@ line 1293
 
 **graph_swap**
 
+/var/www/html/bitmarket/code/batch/graph2
+line- 648
+
+/var/www/html/bitmarket/code/batch_gettext/graph2.php
+line - 582
+
+
 **history**
+
+/var/www/html/bitmarket/code/batch/depositc
+line - 124 , 199
+
+/var/www/html/bitmarket/code/batch/depositc-ether
+line - 375
+
+/var/www/html/bitmarket/code/batch/pp-check
+line - 110
+
+/var/www/html/bitmarket/code/batch_gettext/depositc.php
+line - 54
+
+/var/www/html/bitmarket/code/batch_gettext/konkurs-end.php
+line - 44 , 55
+
+/var/www/html/bitmarket/code/bluemedia.php
+line - 102
+
+/var/www/html/bitmarket/code/cancel_EUR.php
+line - 34
+
+/var/www/html/bitmarket/code/cancel_PLN.php
+line - 37
+
+/var/www/html/bitmarket/code/cancel_crypto.php
+line - 37
+
+/var/www/html/bitmarket/code/cancel_crypto_delayed.php
+line - 40
+
+/var/www/html/bitmarket/code/cancel_egopay.php
+line - 35
+
+/var/www/html/bitmarket/code/cancel_t.php
+line - 35
+
+/var/www/html/bitmarket/code/confirm_t.php
+line - 45
+
+/var/www/html/bitmarket/code/dotpay.php
+line - 40
+
+/var/www/html/bitmarket/code/glizdzin/cancel_withdraw_crypto_delayed.php
+line - 41
+
+/var/www/html/bitmarket/code/glizdzin/skrill.php
+line - 46
+
+/var/www/html/bitmarket/code/glizdzin/transfer.php
+line - 57
+
+/var/www/html/bitmarket/code/glizdzin/twofactor.php
+line - 49
+
+/var/www/html/bitmarket/code/glizdzin/verify.php
+line - 55
+
+/var/www/html/bitmarket/code/glizdzin/withdraw_pp.php
+line - 86 , 134
+
+/var/www/html/bitmarket/code/include/bitcogame.php
+line - 372 , 520 , 799 , 1214 , 1230 , 1251
+
+/var/www/html/bitmarket/code/include/operations.php
+line -29
+
+/var/www/html/bitmarket/code/ipn/egopay.php
+line - 48
+
+/var/www/html/bitmarket/code/ipn/test
+line - 48
+
+/var/www/html/bitmarket/code/platnosci.php
+line - 55
+
+/var/www/html/bitmarket/code/transfer.php
+line - 199
+
+/var/www/html/bitmarket/code/withdraw_EUR.php
+line - 173
+
+/var/www/html/bitmarket/code/withdraw_PLN.php
+line - 339
+
+/var/www/html/bitmarket/code/withdraw_PLN2.php
+line - 308
+
+/var/www/html/bitmarket/code/withdraw_PLN_fast.php
+line - 203
+
+/var/www/html/bitmarket/code/withdraw_crypto.php
+line - 297 , 447 , 559
+
+/var/www/html/bitmarket/code/withdraw_egopay.php
+line - 158
+
 
 **history_aggregate** [marcin will handle this]
 
@@ -87,7 +191,17 @@ line 86
 
 **margin_operation**
 
+/var/www/html/bitmarket/code/include/operations.php
+line - 1443
+
 **margin_turnaround**
+
+/var/www/html/bitmarket/code/batch/_/margin_turnaround
+line - 24 , 38
+
+/var/www/html/bitmarket/code/include/margin.php
+line - 629 , 736
+
 
 **market_fiatcrypto**
 
@@ -101,6 +215,12 @@ line 1544
 
 **market_turnaround**
 
+/var/www/html/bitmarket/code/batch/_/turnaround
+line - 27 , 39
+
+/var/www/html/bitmarket/code/include/operations.php
+line - 1483 , 1495
+
 **tradingdesk_fiatcrypto**
 
 /var/www/html/bitmarket/code/glizdzin2/class/MemberTradingdeskLimit.class.php
@@ -111,3 +231,42 @@ line 411
 line 412
 
 **withdraw**
+
+/var/www/html/bitmarket/code/api2/index.php
+line - 1042 , 1088 , 1281 , 1496 , 1696 , 1872 
+
+/var/www/html/bitmarket/code/glizdzin/skrill.php
+line - 85
+
+/var/www/html/bitmarket/code/glizdzin/transfer.php
+line - 133
+
+/var/www/html/bitmarket/code/glizdzin/twofactor.php
+line - 104
+
+/var/www/html/bitmarket/code/glizdzin/verify.php
+line - 128
+
+/var/www/html/bitmarket/code/include/tradingdesk.php
+line - 625 , 666 , 947 , 988
+
+/var/www/html/bitmarket/code/transfer.php
+line - 182
+
+/var/www/html/bitmarket/code/withdraw_EUR.php
+line - 165
+
+/var/www/html/bitmarket/code/withdraw_PLN.php
+LINE - 331
+
+/var/www/html/bitmarket/code/withdraw_PLN2.php
+LINE - 300
+
+/var/www/html/bitmarket/code/withdraw_PLN_fast.php
+LINE - 195
+
+/var/www/html/bitmarket/code/withdraw_crypto.php
+LINE - 289 , 439 , 551
+
+/var/www/html/bitmarket/code/withdraw_egopay.php
+LINE - 150
