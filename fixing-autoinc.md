@@ -1,3 +1,81 @@
+Consider the table test_table which is innodb table and whose primary key test_table_id is set as autoinc. Suppose it has the following records
+```
+test_table_id item
+1             a
+2             b
+3             c
+autoinc is 4
+```
+Now suppose rec 3 is deleted.
+```
+test_table_id item
+1             a
+2             b
+autoinc is 4
+```
+As autoinc is still 4, this is not a problem. However, assume that for some reason, mysql is restarted. Then we will have
+```
+test_table_id item
+1             a
+2             b
+autoinc is 3 because the highest value of pk is 2
+```
+Even this is not a problem. However, if records are deleted from the main table to be kept in an archive table, we have a problem. Consider the following:
+```
+test_table
+test_table_id item
+1             a
+2             b
+3             c
+autoinc is 4
+
+archive_test_table
+test_table_id item
+autoinc is 1
+```
+Now suppose all records are archived.
+```
+test_table
+test_table_id item
+autoinc is 4
+
+archive_test_table
+test_table_id item
+1             a
+2             b
+3             c
+autoinc is 4
+```
+Now mysql is restarted and we have:
+```
+test_table
+test_table_id item
+autoinc is 1
+
+archive_test_table
+test_table_id item
+1             a
+2             b
+3             c
+autoinc is 4
+```
+Now a new record is inserted.
+```
+test_table
+test_table_id item
+1             d
+autoinc is 2
+
+archive_test_table
+test_table_id item
+1             a
+2             b
+3             c
+autoinc is 4
+```
+When the archiving code tries to archive item d, it fails because the pk is same. Moreover, the way archiving code is written, it does not check whether the INSERT failed and it blindly DELETE the record from the main table leading to data loss.
+***
+
 trade_fiatcrypto [fixed] , 
 
 cryptotradingdesk_fiatcrypto , 
