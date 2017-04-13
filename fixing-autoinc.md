@@ -1,8 +1,13 @@
 trade_fiatcrypto [fixed]
+
 cryptotradingdesk_fiatcrypto
+
 ethereum_ETC_deposit
+
 ethereum_ETC_internal_transfer
+
 ethereum_ETH_deposit
+
 ethereum_ETH_internal_transfer
 
 **event**
