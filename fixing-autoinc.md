@@ -1,3 +1,8 @@
+#### The idea
+The tables are always indexed by an integer column, whose name is created by adding the ```_id``` suffix to the table name. This column has the AUTO_INCREMENT property, so that newly inserted rows have consecutive identifiers. This approach allows for unified database access methods from the PHP code and easy index management.
+
+All important database tables are using the InnoDB table engine so that proper MySQL transactions can be used. However, to ensure optimal InnoDB performance, rows from several tables are archived, so that the memory usage of InnoDB key pool is kept as low as possible. An archive table is created with the ```archive­_``` prefix added to the main table name and uses the MyISAM engine. Apart from that, the archive table has identical fields as the main table. The idea is that rows which describe inactive objects (such as closed market orders, old transactions etc.) are moved to the archive table which is used only for reads, whereas rows describing active objects are stored in the operational InnoDB table.
+
 Consider the table test_table which is innodb table and whose primary key test_table_id is set as autoinc. Suppose it has the following records
 ```
 test_table_id item
